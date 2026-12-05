@@ -10,7 +10,15 @@ export const SCHOOL_LIST: SchoolBase[] = [
 ];
 
 const EXTRAS: Record<string, SchoolExtra> = {
-  "20100701405": { village: "Maheshpur" },
+  "20100701405": {
+    village: "Maheshpur",
+    infrastructure: {
+      building: { text: "The school has 3 blocks, each with 1 floor. Building safety certificate No. 1952, dated 04/12/2026, from the Executive Engineer, Building Construction Division, Pakur. It is valid for 2 years from 04/12/2026." },
+    },
+    disclosure: {
+      building: "content/files/building-safety-certificate.jpg",
+    },
+  },
 };
 
 export const SCHOOLS: School[] = SCHOOL_LIST.map((s) => ({ ...s, ...EXTRAS[s.udise] }));
