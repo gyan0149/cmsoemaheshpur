@@ -13,6 +13,8 @@ export interface SchoolBase {
 export interface SchoolPhoto {
   src: string;
   caption: string;
+  // Shows the photo on the Activities page too.
+  activity?: boolean;
 }
 
 export interface Landmark {
@@ -24,6 +26,12 @@ export interface Landmark {
 // Optional details known only for some schools.
 export interface SchoolExtra {
   established?: number;
+  upgraded?: number;
+  // School timings, for example "April to July: 7 AM to 1 PM".
+  timings?: string[];
+  // Class-wise students; class 0 is Balvatika.
+  enrolment?: ClassEnrolment[];
+  boardResults?: BoardResult[];
   totalTeachers?: number;
   pinCode?: string;
   village?: string;
@@ -32,6 +40,8 @@ export interface SchoolExtra {
   // Real photos (file names under public/images/); bannerPhoto replaces the demo gate picture.
   bannerPhoto?: string;
   photos?: SchoolPhoto[];
+  // Header photo for a page, by route name (for example "academics"); other pages take photos in turn.
+  pagePhotos?: Record<string, string>;
   story?: SchoolStory;
   // Content for the JEPC guideline pages; a page shows "Coming soon" while its field is empty.
   email?: string;
@@ -48,6 +58,21 @@ export interface SchoolExtra {
   infrastructure?: Partial<Record<InfraKey, InfraItem>>;
   // Answers for the CBSE mandatory disclosure table, keyed by question id (see MandatoryDisclosurePage).
   disclosure?: Record<string, string>;
+  // Certificates shown together on the Certificates page.
+  certificates?: Certificate[];
+}
+
+export interface ClassEnrolment {
+  cls: number;
+  boys: number;
+  girls: number;
+}
+
+export interface BoardResult {
+  cls: "10" | "12";
+  year: string;
+  registered: number;
+  passed: number;
 }
 
 export interface CommitteeMember {
@@ -127,4 +152,17 @@ export interface SubjectGroup {
   from: number;
   to: number;
   subjects: string[];
+}
+
+export interface Certificate {
+  // Matches an expected certificate id on the Certificates page, for example "building".
+  id: string;
+  title: string;
+  titleHi?: string;
+  number?: string;
+  date?: string;
+  issuer?: string;
+  validity?: string;
+  // File name under public/images/, a content/ path or a full URL.
+  file: string;
 }

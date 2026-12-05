@@ -3,7 +3,9 @@ import { SchoolPageHeader } from "../../components/SchoolPageHeader";
 import { ComingSoonNote, PageBody, PhotoPlaceholder, Section } from "../../components/ui";
 import { imageUrl } from "../../data/schools";
 import { useLang } from "../../i18n";
-import { useSchool } from "../../schoolContext";
+import { useSchool, useSchoolPath } from "../../schoolContext";
+import { Link } from "react-router-dom";
+import { certificateUrl } from "./CertificatesPage";
 import type { InfraKey } from "../../types/school";
 
 // The eight infrastructure sections named in the JEPC guideline, in its order.
@@ -24,9 +26,10 @@ export const infraPhotoUrl = (photo: string) => (photo.startsWith("content/") ? 
 export function InfrastructurePage() {
   const school = useSchool();
   const { t } = useLang();
+  const to = useSchoolPath();
   // Building safety certificate from the mandatory disclosure data.
-  const certPath = school.disclosure?.building;
-  const certificate = certPath ? (certPath.startsWith("content/") ? fileUrl(certPath) : certPath) : undefined;
+  const certFile = school.certificates?.find((c) => c.id === "building")?.file ?? school.disclosure?.building;
+  const certificate = certFile ? certificateUrl(certFile) : undefined;
   return (
     <>
       <SchoolPageHeader title={t("Infrastructure", "भवन व सुविधाएँ")} subtitle={t("Buildings and facilities of the school", "स्कूल के भवन और सुविधाएँ")} />
@@ -71,6 +74,11 @@ export function InfrastructurePage() {
                         <span className="text-sm text-brand-600">{t("View certificate", "प्रमाण-पत्र देखें")} ↗</span>
                       </span>
                     </a>
+                  )}
+                  {s.key === "building" && certificate && (
+                    <Link to={to("certificates")} className="mt-2 inline-block text-sm text-brand-600 hover:underline">
+                      {t("See all certificates of the school", "स्कूल के सभी प्रमाण-पत्र देखें")} →
+                    </Link>
                   )}
                 </div>
               </div>

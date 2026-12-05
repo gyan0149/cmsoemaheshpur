@@ -18,6 +18,18 @@ const EXTRAS: Record<string, SchoolExtra> = {
     disclosure: {
       building: "content/files/building-safety-certificate.jpg",
     },
+    certificates: [
+      {
+        id: "building",
+        title: "Building safety certificate",
+        titleHi: "भवन सुरक्षा प्रमाण-पत्र",
+        number: "1952",
+        date: "04/12/2026",
+        issuer: "Executive Engineer, Building Construction Division, Pakur",
+        validity: "2 years, from 04/12/2026",
+        file: "content/files/building-safety-certificate.jpg",
+      },
+    ],
   },
 };
 
