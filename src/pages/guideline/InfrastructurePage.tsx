@@ -24,6 +24,9 @@ export const infraPhotoUrl = (photo: string) => (photo.startsWith("content/") ? 
 export function InfrastructurePage() {
   const school = useSchool();
   const { t } = useLang();
+  // Building safety certificate from the mandatory disclosure data.
+  const certPath = school.disclosure?.building;
+  const certificate = certPath ? (certPath.startsWith("content/") ? fileUrl(certPath) : certPath) : undefined;
   return (
     <>
       <SchoolPageHeader title={t("Infrastructure", "भवन व सुविधाएँ")} subtitle={t("Buildings and facilities of the school", "स्कूल के भवन और सुविधाएँ")} />
@@ -54,6 +57,20 @@ export function InfrastructurePage() {
                           : t(`Photos and details of ${s.about} will be added here.`, `${s.aboutHi} की फ़ोटो और जानकारी यहाँ जोड़ी जाएगी।`)
                       }
                     />
+                  )}
+                  {s.key === "building" && certificate && (
+                    <a
+                      href={certificate}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-4 flex items-center gap-4 rounded-lg bg-brand-50 p-3 ring-1 ring-brand-100 hover:bg-brand-100"
+                    >
+                      <img src={certificate} alt={t("Building safety certificate", "भवन सुरक्षा प्रमाण-पत्र")} loading="lazy" className="h-28 w-20 shrink-0 rounded object-cover ring-1 ring-slate-200" />
+                      <span>
+                        <span className="block font-semibold text-brand-800">{t("Building safety certificate", "भवन सुरक्षा प्रमाण-पत्र")}</span>
+                        <span className="text-sm text-brand-600">{t("View certificate", "प्रमाण-पत्र देखें")} ↗</span>
+                      </span>
+                    </a>
                   )}
                 </div>
               </div>
