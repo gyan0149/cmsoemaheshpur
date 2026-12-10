@@ -12,6 +12,7 @@ export const SCHOOL_LIST: SchoolBase[] = [
 const EXTRAS: Record<string, SchoolExtra> = {
   "20100701405": {
     village: "Maheshpur",
+    villageHi: "महेशपुर",
     infrastructure: {
       building: { text: "The school has 3 blocks, each with 1 floor. Building safety certificate No. 1952, dated 04/12/2026, from the Executive Engineer, Building Construction Division, Pakur. It is valid for 2 years from 04/12/2026." },
     },
